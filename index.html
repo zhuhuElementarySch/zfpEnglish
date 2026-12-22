@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>英語單字練習樂園</title>
+  <meta name="claude:search" content="國小一到六年級英語單字複習網站。選年級、點單字，可以聽發音、看例句和中文解釋。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>📚 英語單字練習樂園</h1>
+    <h2>① 選年級</h2>
+    <div class="g" id="grades"></div>
+    <h2>② 點一個單字</h2>
+    <div class="g" id="list"></div>
+  </main>
+
+  <dialog id="d">
+    <div id="dpic"></div>
+    <div id="w"></div>
+    <div id="z"></div>
+    <p class="row">
+      <button class="blue" id="s1">🔊 聽單字</button>
+      <button class="blue" id="s2">🐢 慢慢唸</button>
+    </p>
+    <button class="blue" id="make">✏️ 看例句</button>
+    <div id="box" hidden>
+      <div id="en"></div>
+      <p id="tw"></p>
+      <p id="ex"></p>
+      <div class="row">
+        <button class="blue" id="s3">🔊 聽例句</button>
+        <button class="blue" id="s4">🐢 慢慢唸</button>
+        <button id="next">🔄 換一句</button>
+      </div>
+    </div>
+    <p class="row">
+      <button id="prev">⬅ 上一個</button>
+      <button id="close">✖ 關閉</button>
+      <button id="fwd">下一個 ➡</button>
+    </p>
+  </dialog>
+
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
