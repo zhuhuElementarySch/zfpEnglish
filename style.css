@@ -135,7 +135,7 @@ dialog {
   margin: auto;
   border: 0;
   border-radius: 24px;
-  padding: 16px 16px 76px 16px; /* 底部留出 76px 空間給固定的關閉按鈕 */
+  padding: 16px 16px 0 16px; 
   background: var(--bg);
   color: var(--ink);
   text-align: center;
@@ -144,19 +144,15 @@ dialog {
 }
 
 /* 把關閉按鈕固定在螢幕下方中間，看例句時絕對不會跑出螢幕外 */
-#close {
-  position: fixed;
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 100;
-  min-width: 140px;
-  background: var(--hi);
-  color: #17324d;
-  font-weight: 700;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+dialog .row:has(#close) {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg);
+  padding: 12px 0 16px 0;
+  margin-top: 12px;
+  border-top: 1px solid #0001;
+  z-index: 10;
 }
-
 /* 針對手機螢幕縮小彈窗內的文字與間距，盡量一頁看完不用滑 */
 @media (max-width: 480px) {
   #dpic {
