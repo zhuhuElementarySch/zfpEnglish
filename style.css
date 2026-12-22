@@ -124,40 +124,66 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 
+/* 彈窗開啟時，鎖定後方主畫面不跟著捲動 */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
 dialog {
   width: min(560px, 94vw);
-  max-height: 88dvh; /* 限制最大高度為螢幕可視高度的 88%，避開手機網址列 */
-  overflow-y: auto;  /* 內容超出高度時，允許在彈窗內部上下滑動 */
-  overscroll-behavior: contain; /* 滑到底部時不會帶動背景網頁 */
+  max-height: 85dvh; /* 預留上下空間，避免被手機網址列與底部導覽列擋住 */
+  margin: auto;
   border: 0;
   border-radius: 24px;
-  padding: 20px;
+  padding: 16px 16px 76px 16px; /* 底部留出 76px 空間給固定的關閉按鈕 */
   background: var(--bg);
   color: var(--ink);
   text-align: center;
+  overflow-y: auto; /* 內容超出時可上下滑動 */
+  -webkit-overflow-scrolling: touch; /* 讓 iPhone 滑動更順暢 */
 }
 
-/* 針對手機小螢幕（寬度小於 480px）自動縮小字體與間距，減少滑動需求 */
+/* 把關閉按鈕固定在螢幕下方中間，看例句時絕對不會跑出螢幕外 */
+#close {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  min-width: 140px;
+  background: var(--hi);
+  color: #17324d;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* 針對手機螢幕縮小彈窗內的文字與間距，盡量一頁看完不用滑 */
 @media (max-width: 480px) {
-  dialog {
-    padding: 16px 14px;
-    border-radius: 20px;
-  }
   #dpic {
-    font-size: 48px;
+    font-size: 44px;
   }
   #w {
-    font-size: 32px;
+    font-size: 30px;
   }
   #z {
     font-size: 18px;
     margin: 4px 0 8px;
+    line-height: 1.5;
+  }
+  #box {
+    padding: 10px 12px;
+    margin: 10px 0;
   }
   #en {
-    font-size: 20px;
+    font-size: 19px;
   }
   #tw {
-    font-size: 18px;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  #ex {
+    font-size: 15px;
+    line-height: 1.5;
   }
 }
 
