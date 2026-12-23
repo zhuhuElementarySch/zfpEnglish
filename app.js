@@ -54,12 +54,14 @@ if (window.speechSynthesis) {
 }
 
 function say(t, r) {
-  if (!window.speechSynthesis) return;
-  speechSynthesis.cancel();
+  if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+  speechSynthesis.resume();
   if (!bestVoice) pickVoice();
   const u = new SpeechSynthesisUtterance(t);
   u.lang = 'en-US';
-  if (bestVoice) u.voice = bestVoice;
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (bestVoice && !isIOS) u.voice = bestVoice;
   u.rate = r;
   u.pitch = 1.0;
   speechSynthesis.speak(u);
