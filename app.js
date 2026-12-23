@@ -152,7 +152,7 @@ $('close').onclick = () => $('d').close();
 $('d').onclose = () => window.speechSynthesis && speechSynthesis.cancel();
 
 draw();
-const VERSION = '版本 2026-12-23 第1版';
+const VERSION = '版本 2026-12-23 第2版';
 const tag = document.createElement('p');
 tag.textContent = VERSION;
 tag.style.cssText = 'text-align:center;font-size:13px;opacity:.6';
